@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة الموارد العربية | أدوات الذكاء الاصطناعي، الكورسات، الملفات وبوتات تلغرام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --bg-elevated: #FFFDF9;
+      --bg-soft: #F2E8D8;
+      --bg-header: #F7F0E3;
+      --primary: #B44D2E;
+      --primary-hover: #963C21;
+      --primary-soft: rgba(180, 77, 46, 0.11);
+      --gold: #C2963E;
+      --gold-hover: #A67E2F;
+      --gold-soft: rgba(194, 150, 62, 0.16);
+      --text: #2C1D15;
+      --text-muted: #6C5547;
+      --border: #E2D3BC;
+      --border-strong: #CEBA9C;
+      --shadow-sm: 0 2px 10px rgba(44, 29, 21, 0.06);
+      --shadow-md: 0 10px 28px rgba(44, 29, 21, 0.10);
+      --shadow-lg: 0 20px 48px rgba(44, 29, 21, 0.16);
+      --danger: #B9382C;
+      --danger-soft: rgba(185, 56, 44, 0.12);
+      --success: #2F7A52;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: 'Aref Ruqaa', Georgia, serif;
+      --font-body: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1B130F;
+      --bg-elevated: #261B15;
+      --bg-soft: #31231B;
+      --bg-header: #221813;
+      --primary: #D46B49;
+      --primary-hover: #E07D5C;
+      --primary-soft: rgba(212, 107, 73, 0.16);
+      --gold: #D6AC57;
+      --gold-hover: #E4BE70;
+      --gold-soft: rgba(214, 172, 87, 0.16);
+      --text: #F6EDE0;
+      --text-muted: #BFA998;
+      --border: #423026;
+      --border-strong: #584134;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
+      --danger: #E06356;
+      --danger-soft: rgba(224, 99, 86, 0.18);
+      --success: #4AA372;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Interactive 8-pointed star background canvas */
+    #star-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Fixed Header — solid, never floats or changes on scroll */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      height: 74px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      text-align: right;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-search {
+      flex: 1;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .header-search input {
+      width: 100%;
+      height: 40px;
+      padding: 0 38px 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .header-search input:focus {
+      border-color: var(--primary);
+    }
+
+    .header-search .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold);
+      transform: scale(1.05);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px 18px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 54px 0 42px;
+      text-align: center;
+    }
+
+    .hero-logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--gold-soft);
+      color: var(--gold-hover);
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    [data-theme="dark"] .hero-badge {
+      color: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-search-form {
+      max-width: 650px;
+      margin: 0 auto 34px;
+      display: flex;
+      gap: 10px;
+      background-color: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-search-form input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 8px 18px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFDF9;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.2s, background-color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #1F150E;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 18px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-danger:hover {
+      border-color: var(--danger);
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    /* Categories Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background-color: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    .category-card:hover,
+    .category-card.active {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .category-card.active {
+      background-color: var(--primary-soft);
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--gold-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-count {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cat-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .cat-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Catalog Toolbar */
+    .catalog-controls {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .type-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .type-tab {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .type-tab .pill-count {
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .type-tab.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .type-tab.active .pill-count {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #FFFDF9;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-input,
+    .filter-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .filter-input:focus,
+    .filter-select:focus {
+      border-color: var(--primary);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0 12px;
+      height: 40px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .view-btn.active {
+      background-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .resource-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .resource-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 6px 24px rgba(194, 150, 62, 0.16);
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-type {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-field {
+      background-color: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .badge-format {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .badge-featured {
+      background-color: var(--gold-soft);
+      color: var(--gold-hover);
+      border: 1px solid var(--gold);
+    }
+
+    [data-theme="dark"] .badge-featured {
+      color: var(--gold);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-link-btn {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* Table View (data-dz inspired) */
+    .table-wrap {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: right;
+    }
+
+    .catalog-table th {
+      background-color: var(--bg-soft);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .catalog-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    .catalog-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .catalog-table tbody tr:hover {
+      background-color: var(--primary-soft);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background-color: var(--bg-elevated);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 52px 24px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background-color: var(--gold-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+    }
+
+    .social-card:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .social-empty {
+      color: var(--text-muted);
+      background-color: var(--bg-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      font-size: 0.92rem;
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-header);
+      padding: 32px 0 26px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .dev-entry-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      cursor: pointer;
+      opacity: 0.72;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .dev-entry-btn:hover {
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    /* Floating Myoos Support Button */
+    .myoos-fab {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 45;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(145deg, #FFF5E6, #FFE0B5);
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: transform 0.25s ease;
+      animation: myoosFloat 3.2s ease-in-out infinite;
+    }
+
+    [data-theme="dark"] .myoos-fab {
+      background: linear-gradient(145deg, #3D281A, #2A1B12);
+    }
+
+    .myoos-fab:hover {
+      transform: scale(1.08);
+    }
+
+    .myoos-tooltip {
+      position: absolute;
+      bottom: 76px;
+      left: 0;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      pointer-events: none;
+    }
+
+    @keyframes myoosFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Myoos Popup */
+    .myoos-popup {
+      position: fixed;
+      bottom: 102px;
+      left: 22px;
+      z-index: 46;
+      width: min(350px, calc(100vw - 32px));
+      background-color: var(--bg-elevated);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: none;
+    }
+
+    .myoos-popup.open {
+      display: block;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .myoos-popup-head {
+      background: linear-gradient(135deg, var(--primary), #C96A2E);
+      color: #FFFDF9;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .myoos-popup-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .myoos-popup-body {
+      padding: 16px 18px 18px;
+    }
+
+    .myoos-greeting {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .myoos-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .myoos-link-chip {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .myoos-link-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Modals (Admin & Confirm Delete) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(20, 12, 8, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      background-color: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-dialog.small {
+      max-width: 430px;
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .icon-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .icon-close-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab-btn {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .admin-list {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .admin-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-item-info {
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .admin-item-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .backup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--text);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border-right: 4px solid var(--gold);
+      animation: popIn 0.2s ease-out;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filters-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header-search {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+      .filters-row {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-search-form {
+        flex-direction: column;
+        border-radius: var(--radius-md);
+      }
+      .hero-search-form .btn-primary {
+        border-radius: var(--radius-sm);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Geometric 8-Pointed Star Canvas -->
+  <canvas id="star-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-layer">
+    <!-- Fixed Solid Header (does not float or change on scroll) -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand-btn" aria-label="شعار المكتبة العربية" style="text-decoration:none;">
+          <span class="logo-slot" data-size="44"></span>
+          <span>
+            <span class="brand-title">مكتبة الموارد</span>
+            <span class="brand-sub">أدوات • كورسات • ملفات • بوتات</span>
+          </span>
+        </a>
+
+        <div class="header-search">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="search" id="headerSearchInput" placeholder="ابحث في المكتبة..." aria-label="ابحث في المكتبة" />
+        </div>
+
+        <nav class="header-nav" aria-label="التنقل الرئيسي">
+          <a href="#top" class="nav-link">الرئيسية</a>
+          <a href="#categories" class="nav-link">التصنيفات</a>
+          <a href="#catalog" class="nav-link">الكتالوج</a>
+          <a href="#contact" class="nav-link">تواصل معنا</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
+            <svg id="themeIconSun" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <input type="search" id="mobileSearchInput" class="filter-input" placeholder="ابحث في المكتبة..." aria-label="بحث الجوال" />
+      <div class="mobile-drawer-links">
+        <a href="#top" class="nav-link mobile-nav-item">الرئيسية</a>
+        <a href="#categories" class="nav-link mobile-nav-item">التصنيفات</a>
+        <a href="#catalog" class="nav-link mobile-nav-item">الكتالوج</a>
+        <a href="#contact" class="nav-link mobile-nav-item">تواصل معنا</a>
+      </div>
+    </div>
+
+    <main class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-logo-wrap" aria-label="شعار المكتبة الكبير" style="cursor:default;">
+          <span class="logo-slot" data-size="112"></span>
+        </div>
+        <div>
+          <span class="hero-badge">✦ مكتبة عربية شاملة ومنظّمة في مكان واحد</span>
+        </div>
+        <h1>دليلك العربي لأفضل <span>أدوات الذكاء الاصطناعي</span> والكورسات والملفات</h1>
+        <p class="hero-desc">
+          ابحث، فلتر، وافتح أو حمّل ما تحتاجه فوراً من أدوات الذكاء الاصطناعي، الكورسات، المكتبات والملفات، وبوتات تلغرام المختارة بعناية لكل المجالات.
+        </p>
+
+        <form class="hero-search-form" id="heroSearchForm">
+          <input type="search" id="heroSearchInput" placeholder="ابحث بالاسم، المجال، الصيغة، أو الكلمة المفتاحية..." aria-label="بحث سريع في المكتبة" />
+          <button type="submit" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            بحث سريع
+          </button>
+        </form>
+
+        <!-- Live Statistics -->
+        <div class="stats-grid" aria-label="إحصائيات المكتبة">
+          <div class="stat-card">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">إجمالي الموارد</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statAi">0</div>
+            <div class="stat-label">أدوات ذكاء اصطناعي</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statCourse">0</div>
+            <div class="stat-label">كورسات تعليمية</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statFile">0</div>
+            <div class="stat-label">ملفات ومكتبات</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statBot">0</div>
+            <div class="stat-label">بوتات تلغرام</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Browse by Type -->
+      <section class="section-block" id="categories">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">تصفّح حسب النوع</h2>
+            <p class="section-subtitle">اختر القسم المناسب لتصفية الكتالوج مباشرة</p>
+          </div>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </section>
+
+      <!-- Filterable Catalog -->
+      <section class="section-block" id="catalog">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الكتالوج الشامل</h2>
+            <p class="section-subtitle">صفّي الموارد حسب النوع والمجال والصيغة والترتيب، أو اعرضها كبطاقات أو جدول</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="type-tabs" id="typeTabs" role="tablist" aria-label="تصفية حسب النوع"></div>
+
+          <div class="filters-row">
+            <input type="search" id="catalogSearchInput" class="filter-input" placeholder="تصفية فورية بالكلمات المفتاحية..." aria-label="تصفية الكتالوج" />
+
+            <select id="fieldFilter" class="filter-select" aria-label="تصفية حسب المجال">
+              <option value="all">كل المجالات</option>
+            </select>
+
+            <select id="formatFilter" class="filter-select" aria-label="تصفية حسب الصيغة">
+              <option value="all">كل الصيغ</option>
+            </select>
+
+            <select id="sortFilter" class="filter-select" aria-label="ترتيب النتائج">
+              <option value="featured">المميّزة أولاً</option>
+              <option value="newest">الأحدث إضافة</option>
+              <option value="alpha-asc">الاسم (أ - ي)</option>
+              <option value="alpha-desc">الاسم (ي - أ)</option>
+            </select>
+
+            <div class="view-switcher" role="group" aria-label="طريقة العرض">
+              <button type="button" class="view-btn active" id="viewCardsBtn" title="عرض بطاقات">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                بطاقات
+              </button>
+              <button type="button" class="view-btn" id="viewTableBtn" title="عرض جدول">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+                جدول
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCountText">عرض 0 مورد</span>
+          <button type="button" class="btn-secondary hidden" id="resetFiltersBtn">إعادة ضبط الفلاتر</button>
+        </div>
+
+        <div id="catalogOutput"></div>
+      </section>
+
+      <!-- Contact Developer Section -->
+      <section class="section-block" id="contact">
+        <div class="contact-panel">
+          <div class="section-head" style="margin-bottom:8px;">
+            <div>
+              <h2 class="section-title">تواصل مع المطوّر</h2>
+              <p class="section-subtitle">تابعنا أو تواصل معنا مباشرة عبر القنوات المتاحة أدناه</p>
+            </div>
+          </div>
+          <div id="contactLinksGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#top" class="footer-brand" aria-label="شعار المكتبة في التذييل" style="text-decoration:none;">
+          <span class="logo-slot" data-size="42"></span>
+          <span>
+            <span class="brand-title" style="font-size:1.3rem;">مكتبة الموارد</span>
+            <span class="brand-sub">مرجعك العربي لأدوات الذكاء الاصطناعي والمحتوى الرقمي</span>
+          </span>
+        </a>
+        <div class="footer-meta">
+          <span>جميع الحقوق محفوظة © <span id="currentYear"></span></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Myoos Support Button -->
+  <button type="button" class="myoos-fab" id="myoosFab" aria-label="دعم ميووس">
+    <span class="myoos-tooltip">ميووس هنا للمساعدة ✦</span>
+    <span id="myoosFabIcon"></span>
+  </button>
+
+  <!-- Myoos Welcome Popup -->
+  <aside class="myoos-popup" id="myoosPopup" aria-label="نافذة دعم ميووس">
+    <div class="myoos-popup-head">
+      <div class="myoos-popup-title">
+        <span id="myoosPopupIcon"></span>
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.25rem;line-height:1.1;">أهلاً بك! أنا ميووس</div>
+          <div style="font-size:0.76rem;opacity:0.9;">مساعد الدعم والتواصل السريع</div>
+        </div>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeMyoosBtn" aria-label="إغلاق نافذة ميووس" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.35);">✕</button>
+    </div>
+    <div class="myoos-popup-body">
+      <p class="myoos-greeting">
+        مرحبًا بك في مكتبة الموارد! إن كان لديك اقتراح لرابط جديد، أو استفسار، أو رغبة في التواصل مع المطوّر، يمكنك الوصول إليه من هنا مباشرة:
+      </p>
+      <div class="myoos-links-list" id="myoosLinksList"></div>
+      <div id="myoosTelegramWrap"></div>
+    </div>
+  </aside>
+
+  <!-- Hidden Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="adminModalTitle">لوحة تحكّم المطوّر</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:0.78rem;color:var(--text-muted);">
+            <span>الرابط المخصّص: <code dir="ltr" style="background:var(--bg-soft);padding:2px 6px;border-radius:6px;color:var(--primary);font-weight:700;">#/mouniboppo</code></span>
+            <span id="dbStatusBadge" class="badge badge-field">وضع محلي</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn-danger hidden" id="adminLogoutBtn">تسجيل الخروج</button>
+          <button type="button" class="btn-secondary" id="closeAdminBtn" aria-label="العودة لواجهة الزوار">العودة للموقع</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- Admin Login Pane (shown when Supabase is configured and admin is not signed in) -->
+        <div id="adminAuthPane" class="hidden" style="max-width:420px;margin:14px auto;padding:24px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);">
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--primary);margin-bottom:6px;text-align:center;">تسجيل دخول المطوّر</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);text-align:center;margin-bottom:18px;">
+            أدخل بريدك الإلكتروني وكلمة المرور المسجّلين في Supabase Auth للوصول إلى لوحة التحكّم.
+          </p>
+          <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="form-group">
+              <label for="adminEmail">البريد الإلكتروني</label>
+              <input type="email" id="adminEmail" class="form-control" dir="ltr" required placeholder="admin@example.com" autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">كلمة المرور</label>
+              <input type="password" id="adminPassword" class="form-control" dir="ltr" required placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <div id="adminLoginError" class="hidden" style="color:var(--danger);font-size:0.84rem;font-weight:700;background:var(--danger-soft);padding:8px 12px;border-radius:var(--radius-sm);"></div>
+            <button type="submit" class="btn-primary" id="adminLoginSubmitBtn" style="width:100%;border-radius:var(--radius-sm);margin-top:4px;">دخول إلى لوحة التحكّم</button>
+          </form>
+        </div>
+
+        <!-- Admin Dashboard Pane -->
+        <div id="adminDashboardPane">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" id="tabLinksBtn">إدارة الروابط والموارد (<span id="adminLinksCount">0</span>)</button>
+          <button type="button" class="admin-tab-btn" id="tabSocialBtn">روابط التواصل والدعم</button>
+        </div>
+
+        <!-- Tab 1: Manage Links -->
+        <div id="adminLinksPane">
+          <form id="resourceForm">
+            <input type="hidden" id="editItemId" value="" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="resName">اسم المورد *</label>
+                <input type="text" id="resName" class="form-control" required placeholder="مثال: أداة توليد الصور بالذكاء الاصطناعي" />
+              </div>
+              <div class="form-group">
+                <label for="resUrl">الرابط *</label>
+                <input type="url" id="resUrl" class="form-control" required placeholder="https://example.com" dir="ltr" />
+              </div>
+              <div class="form-group">
+                <label for="resType">النوع *</label>
+                <select id="resType" class="form-control" required>
+                  <option value="ai">أداة ذكاء اصطناعي</option>
+                  <option value="course">كورس</option>
+                  <option value="file">ملف / مكتبة</option>
+                  <option value="bot">بوت تلغرام</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resField">المجال *</label>
+                <input type="text" id="resField" class="form-control" list="fieldSuggestions" required placeholder="مثال: البرمجة، التصميم، الدراسة..." />
+                <datalist id="fieldSuggestions">
+                  <option value="الذكاء الاصطناعي"></option>
+                  <option value="البرمجة والتطوير"></option>
+                  <option value="التصميم والإبداع"></option>
+                  <option value="الدراسة والبحث العلمي"></option>
+                  <option value="اللغات والترجمة"></option>
+                  <option value="الإنتاجية والعمل"></option>
+                  <option value="التسويق وصناعة المحتوى"></option>
+                  <option value="الأمن السيبراني"></option>
+                  <option value="عام"></option>
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label for="resFormat">الصيغة</label>
+                <select id="resFormat" class="form-control">
+                  <option value="موقع ويب">موقع ويب</option>
+                  <option value="تطبيق">تطبيق</option>
+                  <option value="PDF / كتاب">PDF / كتاب</option>
+                  <option value="فيديو / دورة">فيديو / دورة</option>
+                  <option value="بوت تلغرام">بوت تلغرام</option>
+                  <option value="ملف / أرشيف">ملف / أرشيف</option>
+                  <option value="أداة مجانية">أداة مجانية</option>
+                </select>
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <label class="checkbox-row" style="padding:10px 0;">
+                  <input type="checkbox" id="resFeatured" />
+                  <span>★ تمييز هذا الرابط (يظهر بشارة «مميّز»)</span>
+                </label>
+              </div>
+              <div class="form-group full">
+                <label for="resDesc">وصف قصير *</label>
+                <textarea id="resDesc" class="form-control" required placeholder="اكتب وصفاً مختصراً وواضحاً يبيّن فائدة الرابط للزائر..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="saveResourceBtn">إضافة الرابط للمكتبة</button>
+              <button type="button" class="btn-secondary hidden" id="cancelEditBtn">إلغاء التعديل</button>
+            </div>
+          </form>
+
+          <div class="admin-list">
+            <div class="backup-bar">
+              <h3 style="font-size:1.05rem;font-weight:800;">الروابط المضافة حالياً</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="exportJsonBtn">تصدير نسخة JSON</button>
+                <button type="button" class="btn-secondary" id="importJsonBtn">استيراد JSON</button>
+                <input type="file" id="importJsonFile" accept="application/json" class="hidden" />
+              </div>
+            </div>
+            <div id="adminResourcesList"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Contact & Social Links -->
+        <div id="adminSocialPane" class="hidden">
+          <form id="socialForm">
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">
+              أضف روابط التواصل التي ترغب بعرضها للزوار في قسم «تواصل مع المطوّر» ونافذة الدعم «ميووس». اترك أي حقل فارغاً لإخفائه.
+            </p>
+            <div class="form-grid" id="socialInputsGrid"></div>
+            <div class="form-actions" style="margin-top:16px;">
+              <button type="submit" class="btn-primary">حفظ روابط التواصل</button>
+            </div>
+          </form>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+    <div class="modal-dialog small">
+      <div class="modal-head">
+        <h2 id="confirmDeleteTitle" style="font-size:1.3rem;">تأكيد الحذف</h2>
+        <button type="button" class="icon-close-btn" id="closeConfirmBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmDeleteMessage" style="margin-bottom:18px;font-size:0.95rem;"></p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="btn-secondary" id="cancelDeleteBtn">إلغاء</button>
+          <button type="button" class="btn-primary" id="confirmDeleteBtn" style="background-color:var(--danger);">نعم، احذف الرابط</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= CONSTANTS & METADATA ================= */
+      /* ================= SUPABASE DATABASE CONFIG =================
+       * ضع هنا رابط مشروعك ومفتاح anon public من لوحة Supabase
+       * عند تركهما فارغين يعمل الموقع تلقائياً بالتخزين المحلي (localStorage)
+       */
+      const SUPABASE_CONFIG = {
+        url: 'https://eqtfimlvzpjomfuzxors.supabase.co',
+        anonKey: 'sb_publishable_fz3NXjTmKBYs9W8ljvzyvQ_UszH6jW9'
+      };
+
+      const STORAGE_KEY_ITEMS = 'arab_lib_resources_v1';
+      const STORAGE_KEY_SOCIAL = 'arab_lib_social_v1';
+      const STORAGE_KEY_THEME = 'arab_lib_theme_v1';
+      const STORAGE_KEY_AUTH = 'arab_lib_auth_session_v1';
+
+      let authSession = { accessToken: '', email: '' };
+
+      function loadAuthSession() {
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY_AUTH);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.accessToken) authSession = parsed;
+          }
+        } catch (err) {}
+      }
+
+      function saveAuthSession(session) {
+        authSession = session || { accessToken: '', email: '' };
+        try {
+          if (authSession.accessToken) {
+            sessionStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(authSession));
+          } else {
+            sessionStorage.removeItem(STORAGE_KEY_AUTH);
+          }
+        } catch (err) {}
+      }
+
+      function isSupabaseConfigured() {
+        return Boolean(
+          SUPABASE_CONFIG.url &&
+          SUPABASE_CONFIG.anonKey &&
+          /^https:\/\/.+/.test(SUPABASE_CONFIG.url.trim())
+        );
+      }
+
+      function isAdminAuthenticated() {
+        if (!isSupabaseConfigured()) return true;
+        return Boolean(authSession && authSession.accessToken);
+      }
+
+      function getSupabaseHeaders(extra, useUserToken) {
+        const headers = {
+          'apikey': SUPABASE_CONFIG.anonKey.trim(),
+          'Content-Type': 'application/json'
+        };
+        if (useUserToken && authSession.accessToken) {
+          headers['Authorization'] = 'Bearer ' + authSession.accessToken;
+        }
+        return Object.assign(headers, extra || {});
+      }
+
+      async function supabaseSignIn(email, password) {
+        const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_CONFIG.anonKey.trim(),
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.access_token) {
+          throw new Error(data.error_description || data.msg || 'بيانات الدخول غير صحيحة');
+        }
+        saveAuthSession({
+          accessToken: data.access_token,
+          email: (data.user && data.user.email) || email
+        });
+        return authSession;
+      }
+
+      async function supabaseSignOut() {
+        if (isSupabaseConfigured() && authSession.accessToken) {
+          const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+          try {
+            await fetch(`${baseUrl}/auth/v1/logout`, {
+              method: 'POST',
+              headers: getSupabaseHeaders({}, true)
+            });
+          } catch (err) {}
+        }
+        saveAuthSession({ accessToken: '', email: '' });
+      }
+
+      function updateDbStatusBadge(modeText, isCloud) {
+        const badge = document.getElementById('dbStatusBadge');
+        if (!badge) return;
+        badge.textContent = modeText;
+        badge.style.backgroundColor = isCloud ? 'rgba(47, 122, 82, 0.14)' : 'var(--bg-soft)';
+        badge.style.color = isCloud ? 'var(--success)' : 'var(--text-muted)';
+      }
+
+      async function fetchCloudData() {
+        if (!isSupabaseConfigured()) {
+          updateDbStatusBadge('وضع محلي (أضف مفاتيح Supabase للربط السحابي)', false);
+          return false;
+        }
+        const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+        try {
+          const [resItems, resSocial] = await Promise.all([
+            fetch(`${baseUrl}/rest/v1/resources?select=*&order=created_at.desc`, {
+              headers: getSupabaseHeaders()
+            }),
+            fetch(`${baseUrl}/rest/v1/social_links?select=*&id=eq.1`, {
+              headers: getSupabaseHeaders()
+            })
+          ]);
+          if (!resItems.ok) throw new Error('resources fetch failed');
+          const rows = await resItems.json();
+          if (Array.isArray(rows)) {
+            state.items = rows.map((r) => ({
+              id: String(r.id),
+              name: r.name || '',
+              url: r.url || '',
+              type: r.type || 'ai',
+              field: r.field || 'عام',
+              format: r.format || 'موقع ويب',
+              description: r.description || '',
+              featured: Boolean(r.featured),
+              createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+            }));
+          }
+          if (resSocial.ok) {
+            const socialRows = await resSocial.json();
+            if (Array.isArray(socialRows) && socialRows[0] && socialRows[0].links) {
+              state.social = Object.assign({}, state.social, socialRows[0].links);
+            }
+          }
+          saveItemsToStorage();
+          saveSocialToStorage();
+          updateDbStatusBadge('متصل بقاعدة بيانات Supabase ✦', true);
+          return true;
+        } catch (err) {
+          updateDbStatusBadge('تعذّر الاتصال بـ Supabase (عرض النسخة المحلية)', false);
+          return false;
+        }
+      }
+
+      async function cloudInsertResource(item) {
+        if (!isSupabaseConfigured()) return true;
+        const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/rest/v1/resources`, {
+          method: 'POST',
+          headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }, true),
+          body: JSON.stringify({
+            id: item.id,
+            name: item.name,
+            url: item.url,
+            type: item.type,
+            field: item.field,
+            format: item.format,
+            description: item.description,
+            featured: Boolean(item.featured)
+          })
+        });
+        if (!res.ok) throw new Error('insert failed');
+        return true;
+      }
+
+      async function cloudUpdateResource(item) {
+        if (!isSupabaseConfigured()) return true;
+        const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/rest/v1/resources?id=eq.${encodeURIComponent(item.id)}`, {
+          method: 'PATCH',
+          headers: getSupabaseHeaders({}, true),
+          body: JSON.stringify({
+            name: item.name,
+            url: item.url,
+            type: item.type,
+            field: item.field,
+            format: item.format,
+            description: item.description,
+            featured: Boolean(item.featured)
+          })
+        });
+        if (!res.ok) throw new Error('update failed');
+        return true;
+      }
+
+      async function cloudDeleteResource(id) {
+        if (!isSupabaseConfigured()) return true;
+        const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/rest/v1/resources?id=eq.${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: getSupabaseHeaders({}, true)
+        });
+        if (!res.ok) throw new Error('delete failed');
+        return true;
+      }
+
+      async function cloudSaveSocial(socialObj) {
+        if (!isSupabaseConfigured()) return true;
+        const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/rest/v1/social_links`, {
+          method: 'POST',
+          headers: getSupabaseHeaders({ 'Prefer': 'resolution=merge-duplicates' }, true),
+          body: JSON.stringify({ id: 1, links: socialObj })
+        });
+        if (!res.ok) throw new Error('social save failed');
+        return true;
+      }
+
+      const TYPE_META = {
+        ai: {
+          label: 'أداة ذكاء اصطناعي',
+          short: 'ذكاء اصطناعي',
+          desc: 'أدوات وتطبيقات الذكاء الاصطناعي التوليدي والإنتاجي',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14h2a4 4 0 0 1 4 4v2H2v-2a4 4 0 0 1 4-4h2"/><circle cx="12" cy="14" r="2"/></svg>'
+        },
+        course: {
+          label: 'كورس',
+          short: 'كورسات',
+          desc: 'دورات تعليمية وشروحات مسجلة ومسارات تدريبية',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+        },
+        file: {
+          label: 'ملف / مكتبة',
+          short: 'ملفات ومكتبات',
+          desc: 'كتب رقمية، ملخصات PDF، قوالب، ومكتبات جاهزة للتحميل',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
+        },
+        bot: {
+          label: 'بوت تلغرام',
+          short: 'بوتات تلغرام',
+          desc: 'بوتات تلغرام ذكية للتحميل والترجمة والبحث والأتمتة',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>'
+        }
+      };
+
+      const SOCIAL_CHANNELS = [
+        { key: 'telegram', label: 'تلغرام', placeholder: 'https://t.me/username', icon: '✈️' },
+        { key: 'instagram', label: 'إنستغرام', placeholder: 'https://instagram.com/username', icon: '📷' },
+        { key: 'facebook', label: 'فيسبوك', placeholder: 'https://facebook.com/page', icon: '📘' },
+        { key: 'youtube', label: 'يوتيوب', placeholder: 'https://youtube.com/@channel', icon: '▶️' },
+        { key: 'tiktok', label: 'تيك توك', placeholder: 'https://tiktok.com/@username', icon: '🎵' },
+        { key: 'x', label: 'إكس (X)', placeholder: 'https://x.com/username', icon: '𝕏' },
+        { key: 'whatsapp', label: 'واتساب', placeholder: 'https://wa.me/213000000000', icon: '💬' },
+        { key: 'website', label: 'موقع إلكتروني', placeholder: 'https://your-site.com', icon: '🌐' },
+        { key: 'email', label: 'بريد إلكتروني', placeholder: 'mailto:name@example.com أو name@example.com', icon: '✉️' }
+      ];
+
+      /* ================= CUSTOM SVGS (LOGO & MYOOS) ================= */
+      function createLogoSVG(size) {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="terracottaGrad_${size}" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C85B38"/>
+                <stop offset="100%" stop-color="#8F371D"/>
+              </linearGradient>
+              <linearGradient id="goldGrad_${size}" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E2BA64"/>
+                <stop offset="100%" stop-color="#A87E2D"/>
+              </linearGradient>
+            </defs>
+            <!-- 8-pointed star: Square 1 + Square 2 rotated 45deg -->
+            <rect x="24" y="24" width="72" height="72" rx="6" fill="url(#terracottaGrad_${size})" stroke="url(#goldGrad_${size})" stroke-width="3.2"/>
+            <rect x="24" y="24" width="72" height="72" rx="6" transform="rotate(45 60 60)" fill="url(#terracottaGrad_${size})" stroke="url(#goldGrad_${size})" stroke-width="3.2"/>
+            <!-- Inner golden geometric ring -->
+            <circle cx="60" cy="60" r="33" fill="#2A1A13" fill-opacity="0.22" stroke="url(#goldGrad_${size})" stroke-width="1.6"/>
+            <!-- Neural network constellation above book -->
+            <g stroke="#F3D68D" stroke-width="1.6" stroke-linecap="round">
+              <line x1="60" y1="34" x2="45" y2="45"/>
+              <line x1="60" y1="34" x2="75" y2="45"/>
+              <line x1="45" y1="45" x2="60" y2="51"/>
+              <line x1="75" y1="45" x2="60" y2="51"/>
+              <line x1="45" y1="45" x2="75" y2="45" stroke-opacity="0.6"/>
+            </g>
+            <circle cx="60" cy="34" r="3.4" fill="#F8E2A8"/>
+            <circle cx="45" cy="45" r="2.8" fill="#E8C26E"/>
+            <circle cx="75" cy="45" r="2.8" fill="#E8C26E"/>
+            <circle cx="60" cy="51" r="2.6" fill="#FFFDF9"/>
+            <!-- Open book at bottom center -->
+            <path d="M36 62C44 59 53 60 60 66C67 60 76 59 84 62V80C76 77 67 78 60 83C53 78 44 77 36 80V62Z" fill="#FAF6EE" stroke="url(#goldGrad_${size})" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="60" y1="66" x2="60" y2="83" stroke="#B44D2E" stroke-width="2"/>
+            <path d="M42 67.5C47 66.5 51.5 67.2 55 69.5" stroke="#C2963E" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M78 67.5C73 66.5 68.5 67.2 65 69.5" stroke="#C2963E" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M42 73C47 72 51.5 72.7 55 75" stroke="#C2963E" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M78 73C73 72 68.5 72.7 65 75" stroke="#C2963E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      function createMyoosSVG(size) {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Headphone band -->
+            <path d="M16 42C16 25 26 14 40 14C54 14 64 25 64 42" stroke="#3D261A" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Cute orange cat/creature ears -->
+            <path d="M23 30L19 16L33 23Z" fill="#F08232" stroke="#C75C1A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M57 30L61 16L47 23Z" fill="#F08232" stroke="#C75C1A" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Cute round orange head/body -->
+            <circle cx="40" cy="44" r="22" fill="#F5903D" stroke="#C75C1A" stroke-width="2.2"/>
+            <!-- Soft belly/cheek glow -->
+            <ellipse cx="40" cy="51" rx="14" ry="9" fill="#FFD3A3" fill-opacity="0.55"/>
+            <!-- Headphone ear cups -->
+            <rect x="11" y="34" width="9" height="18" rx="4.5" fill="#B44D2E" stroke="#E2BA64" stroke-width="2"/>
+            <rect x="60" y="34" width="9" height="18" rx="4.5" fill="#B44D2E" stroke="#E2BA64" stroke-width="2"/>
+            <!-- Mic arm -->
+            <path d="M17 50C20 57 26 59 33 58" stroke="#3D261A" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="34" cy="58" r="2.8" fill="#E2BA64"/>
+            <!-- Eyes -->
+            <circle cx="33" cy="42" r="3.4" fill="#2A1810"/>
+            <circle cx="47" cy="42" r="3.4" fill="#2A1810"/>
+            <circle cx="34.2" cy="40.8" r="1.2" fill="#FFFFFF"/>
+            <circle cx="48.2" cy="40.8" r="1.2" fill="#FFFFFF"/>
+            <!-- Smile & rosy cheeks -->
+            <path d="M36 49C38 51.5 42 51.5 44 49" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="27" cy="47" rx="3" ry="1.8" fill="#E05A3B" fill-opacity="0.5"/>
+            <ellipse cx="53" cy="47" rx="3" ry="1.8" fill="#E05A3B" fill-opacity="0.5"/>
+            <!-- Golden star accessory on forehead/top -->
+            <path d="M40 20L42.2 24.5L47 25.2L43.5 28.5L44.4 33.2L40 31L35.6 33.2L36.5 28.5L33 25.2L37.8 24.5L40 20Z" fill="#F2C85B" stroke="#9B6E18" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+
+      /* ================= STATE MANAGEMENT ================= */
+      const state = {
+        items: [], // Starts empty by design so the developer fills it with their own links
+        social: {
+          telegram: '',
+          instagram: '',
+          facebook: '',
+          youtube: '',
+          tiktok: '',
+          x: '',
+          whatsapp: '',
+          website: '',
+          email: ''
+        },
+        filters: {
+          search: '',
+          type: 'all',
+          field: 'all',
+          format: 'all',
+          sort: 'featured',
+          view: 'cards'
+        },
+        pendingDeleteId: null
+      };
+
+      function loadFromStorage() {
+        try {
+          const rawItems = localStorage.getItem(STORAGE_KEY_ITEMS);
+          if (rawItems) {
+            const parsed = JSON.parse(rawItems);
+            if (Array.isArray(parsed)) state.items = parsed;
+          }
+          const rawSocial = localStorage.getItem(STORAGE_KEY_SOCIAL);
+          if (rawSocial) {
+            const parsedSocial = JSON.parse(rawSocial);
+            if (parsedSocial && typeof parsedSocial === 'object') {
+              state.social = Object.assign({}, state.social, parsedSocial);
+            }
+          }
+          const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            applyTheme(savedTheme, false);
+          }
+        } catch (err) {
+          // Storage blocked or unavailable in sandbox; keep in-memory state
+        }
+      }
+
+      function saveItemsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(state.items));
+        } catch (err) {
+          // Ignore storage quota/sandbox error
+        }
+      }
+
+      function saveSocialToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY_SOCIAL, JSON.stringify(state.social));
+        } catch (err) {
+          // Ignore storage error
+        }
+      }
+
+      function applyTheme(theme, persist = true) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        if (theme === 'dark') {
+          sun.classList.remove('hidden');
+          moon.classList.add('hidden');
+        } else {
+          sun.classList.add('hidden');
+          moon.classList.remove('hidden');
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY_THEME, theme);
+          } catch (err) {}
+        }
+      }
+
+      /* ================= HELPERS ================= */
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeUrl(url, isEmail) {
+        const trimmed = String(url || '').trim();
+        if (!trimmed) return '';
+        if (isEmail) {
+          return trimmed.startsWith('mailto:') ? trimmed : 'mailto:' + trimmed;
+        }
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
+      }
+
+      function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 3000);
+      }
+
+      function getTypeCounts() {
+        const counts = { all: state.items.length, ai: 0, course: 0, file: 0, bot: 0 };
+        state.items.forEach((item) => {
+          if (counts[item.type] !== undefined) counts[item.type]++;
+        });
+        return counts;
+      }
+
+      function getFilteredItems() {
+        const q = state.filters.search.trim().toLowerCase();
+        let list = state.items.filter((item) => {
+          if (state.filters.type !== 'all' && item.type !== state.filters.type) return false;
+          if (state.filters.field !== 'all' && item.field !== state.filters.field) return false;
+          if (state.filters.format !== 'all' && item.format !== state.filters.format) return false;
+          if (q) {
+            const hay = `${item.name} ${item.description} ${item.field} ${item.format} ${(TYPE_META[item.type] || {}).label || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sort = state.filters.sort;
+        list = list.slice().sort((a, b) => {
+          if (sort === 'featured') {
+            if (Boolean(b.featured) !== Boolean(a.featured)) return b.featured ? 1 : -1;
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          }
+          if (sort === 'newest') {
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          }
+          if (sort === 'alpha-asc') {
+            return a.name.localeCompare(b.name, 'ar');
+          }
+          if (sort === 'alpha-desc') {
+            return b.name.localeCompare(a.name, 'ar');
+          }
+          return 0;
+        });
+
+        return list;
+      }
+
+      /* ================= RENDER FUNCTIONS ================= */
+      function renderLogosAndMascot() {
+        document.querySelectorAll('.logo-slot').forEach((slot) => {
+          const size = Number(slot.getAttribute('data-size')) || 44;
+          slot.innerHTML = createLogoSVG(size);
+        });
+        document.getElementById('myoosFabIcon').innerHTML = createMyoosSVG(54);
+        document.getElementById('myoosPopupIcon').innerHTML = createMyoosSVG(42);
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+      }
+
+      function renderStats() {
+        const counts = getTypeCounts();
+        document.getElementById('statTotal').textContent = counts.all;
+        document.getElementById('statAi').textContent = counts.ai;
+        document.getElementById('statCourse').textContent = counts.course;
+        document.getElementById('statFile').textContent = counts.file;
+        document.getElementById('statBot').textContent = counts.bot;
+        document.getElementById('adminLinksCount').textContent = counts.all;
+      }
+
+      function renderCategories() {
+        const counts = getTypeCounts();
+        const grid = document.getElementById('categoriesGrid');
+        grid.innerHTML = Object.keys(TYPE_META).map((key) => {
+          const meta = TYPE_META[key];
+          const isActive = state.filters.type === key;
+          return `
+            <button type="button" class="category-card ${isActive ? 'active' : ''}" data-cat-type="${key}">
+              <div class="cat-top">
+                <span class="cat-icon">${meta.icon}</span>
+                <span class="cat-count">${counts[key]}</span>
+              </div>
+              <div class="cat-name">${meta.label}</div>
+              <div class="cat-desc">${meta.desc}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-cat-type]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.getAttribute('data-cat-type');
+            state.filters.type = state.filters.type === chosen ? 'all' : chosen;
+            renderAll();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      function renderTypeTabs() {
+        const counts = getTypeCounts();
+        const tabsEl = document.getElementById('typeTabs');
+        const tabs = [
+          { key: 'all', label: 'الكل', count: counts.all },
+          { key: 'ai', label: TYPE_META.ai.label, count: counts.ai },
+          { key: 'course', label: TYPE_META.course.label, count: counts.course },
+          { key: 'file', label: TYPE_META.file.label, count: counts.file },
+          { key: 'bot', label: TYPE_META.bot.label, count: counts.bot }
+        ];
+
+        tabsEl.innerHTML = tabs.map((t) => `
+          <button type="button" class="type-tab ${state.filters.type === t.key ? 'active' : ''}" data-tab-type="${t.key}" role="tab" aria-selected="${state.filters.type === t.key}">
+            <span>${t.label}</span>
+            <span class="pill-count">${t.count}</span>
+          </button>
+        `).join('');
+
+        tabsEl.querySelectorAll('[data-tab-type]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filters.type = btn.getAttribute('data-tab-type');
+            renderAll();
+          });
+        });
+      }
+
+      function renderFilterDropdowns() {
+        const fieldSelect = document.getElementById('fieldFilter');
+        const formatSelect = document.getElementById('formatFilter');
+
+        const fields = Array.from(new Set(state.items.map((i) => i.field).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ar'));
+        const formats = Array.from(new Set(state.items.map((i) => i.format).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ar'));
+
+        if (state.filters.field !== 'all' && !fields.includes(state.filters.field)) {
+          state.filters.field = 'all';
+        }
+        if (state.filters.format !== 'all' && !formats.includes(state.filters.format)) {
+          state.filters.format = 'all';
+        }
+
+        fieldSelect.innerHTML = '<option value="all">كل المجالات</option>' +
+          fields.map((f) => `<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
+        fieldSelect.value = state.filters.field;
+
+        formatSelect.innerHTML = '<option value="all">كل الصيغ</option>' +
+          formats.map((f) => `<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
+        formatSelect.value = state.filters.format;
+      }
+
+      function renderCatalog() {
+        const filtered = getFilteredItems();
+        const out = document.getElementById('catalogOutput');
+        const countText = document.getElementById('resultsCountText');
+        const resetBtn = document.getElementById('resetFiltersBtn');
+
+        const hasActiveFilter =
+          state.filters.search.trim() !== '' ||
+          state.filters.type !== 'all' ||
+          state.filters.field !== 'all' ||
+          state.filters.format !== 'all';
+
+        resetBtn.classList.toggle('hidden', !hasActiveFilter);
+        countText.textContent = `عرض ${filtered.length} من أصل ${state.items.length} مورد`;
+
+        if (state.items.length === 0) {
+          out.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
+              </div>
+              <h3>المكتبة فارغة حالياً</h3>
+              <p>المكتبة قيد التحديث حالياً، وسيتم إضافة الأدوات والكورسات والملفات قريباً.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (filtered.length === 0) {
+          out.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <h3>لا توجد نتائج مطابقة</h3>
+              <p>جرّب تعديل كلمات البحث أو إعادة ضبط الفلاتر لعرض جميع الروابط المتاحة.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.filters.view === 'table') {
+          out.innerHTML = `
+            <div class="table-wrap">
+              <table class="catalog-table">
+                <thead>
+                  <tr>
+                    <th>الاسم</th>
+                    <th>النوع</th>
+                    <th>المجال</th>
+                    <th>الصيغة</th>
+                    <th>الوصف</th>
+                    <th>الرابط</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map((item) => {
+                    const typeInfo = TYPE_META[item.type] || { label: item.type };
+                    return `
+                      <tr>
+                        <td>
+                          <strong>${escapeHTML(item.name)}</strong>
+                          ${item.featured ? '<span class="badge badge-featured" style="margin-right:6px;">★ مميّز</span>' : ''}
+                        </td>
+                        <td><span class="badge badge-type">${escapeHTML(typeInfo.label)}</span></td>
+                        <td><span class="badge badge-field">${escapeHTML(item.field)}</span></td>
+                        <td><span class="badge badge-format">${escapeHTML(item.format || 'رابط')}</span></td>
+                        <td style="color:var(--text-muted);max-width:290px;">${escapeHTML(item.description)}</td>
+                        <td>
+                          <a href="${escapeHTML(normalizeUrl(item.url, false))}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:7px 14px;font-size:0.84rem;white-space:nowrap;">
+                            فتح / تحميل ↗
+                          </a>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          return;
+        }
+
+        out.innerHTML = `
+          <div class="cards-grid">
+            ${filtered.map((item) => {
+              const typeInfo = TYPE_META[item.type] || { label: item.type };
+              return `
+                <article class="resource-card ${item.featured ? 'featured' : ''}">
+                  <div class="card-badges">
+                    <span class="badge badge-type">${escapeHTML(typeInfo.label)}</span>
+                    <span class="badge badge-field">${escapeHTML(item.field)}</span>
+                    ${item.format ? `<span class="badge badge-format">${escapeHTML(item.format)}</span>` : ''}
+                    ${item.featured ? '<span class="badge badge-featured">★ مميّز</span>' : ''}
+                  </div>
+                  <h3 class="card-title">${escapeHTML(item.name)}</h3>
+                  <p class="card-desc">${escapeHTML(item.description)}</p>
+                  <div class="card-footer">
+                    <a href="${escapeHTML(normalizeUrl(item.url, false))}" target="_blank" rel="noopener noreferrer" class="btn-primary card-link-btn">
+                      فتح الرابط أو التحميل ↗
+                    </a>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderContactAndMyoos() {
+        const contactGrid = document.getElementById('contactLinksGrid');
+        const myoosList = document.getElementById('myoosLinksList');
+        const myoosTgWrap = document.getElementById('myoosTelegramWrap');
+
+        const activeChannels = SOCIAL_CHANNELS.filter((ch) => String(state.social[ch.key] || '').trim() !== '');
+
+        if (activeChannels.length === 0) {
+          contactGrid.innerHTML = `
+            <div class="social-empty">
+              سيتم إضافة روابط التواصل قريباً.
+            </div>
+          `;
+          myoosList.innerHTML = '<span style="font-size:0.84rem;color:var(--text-muted);">لا توجد روابط تواصل مضافة حالياً.</span>';
+          myoosTgWrap.innerHTML = '';
+          return;
+        }
+
+        contactGrid.innerHTML = `
+          <div class="social-grid">
+            ${activeChannels.map((ch) => {
+              const href = normalizeUrl(state.social[ch.key], ch.key === 'email');
+              return `
+                <a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="social-card">
+                  <span style="font-size:1.2rem;">${ch.icon}</span>
+                  <span>${ch.label}</span>
+                </a>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        myoosList.innerHTML = activeChannels.map((ch) => {
+          const href = normalizeUrl(state.social[ch.key], ch.key === 'email');
+          return `
+            <a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="myoos-link-chip">
+              <span>${ch.icon}</span>
+              <span>${ch.label}</span>
+            </a>
+          `;
+        }).join('');
+
+        const tgUrl = String(state.social.telegram || '').trim();
+        if (tgUrl) {
+          myoosTgWrap.innerHTML = `
+            <a href="${escapeHTML(normalizeUrl(tgUrl, false))}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;border-radius:var(--radius-sm);">
+              ✈️ تواصل سريع عبر تلغرام
+            </a>
+          `;
+        } else {
+          myoosTgWrap.innerHTML = `
+            <a href="#contact" class="btn-gold" id="myoosGoContact" style="width:100%;">
+              عرض كل طرق التواصل
+            </a>
+          `;
+          const goBtn = document.getElementById('myoosGoContact');
+          if (goBtn) {
+            goBtn.addEventListener('click', () => {
+              document.getElementById('myoosPopup').classList.remove('open');
+            });
+          }
+        }
+      }
+
+      function renderAdminResourcesList() {
+        const listEl = document.getElementById('adminResourcesList');
+        if (state.items.length === 0) {
+          listEl.innerHTML = `
+            <div class="social-empty">
+              المكتبة فارغة الآن. استخدم النموذج أعلاه لإضافة أول رابط.
+            </div>
+          `;
+          return;
+        }
+
+        const sorted = state.items.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        listEl.innerHTML = sorted.map((item) => {
+          const typeInfo = TYPE_META[item.type] || { label: item.type };
+          return `
+            <div class="admin-item-row">
+              <div class="admin-item-info">
+                <div class="admin-item-title">
+                  <span>${escapeHTML(item.name)}</span>
+                  <span class="badge badge-type">${escapeHTML(typeInfo.label)}</span>
+                  <span class="badge badge-field">${escapeHTML(item.field)}</span>
+                  ${item.featured ? '<span class="badge badge-featured">★ مميّز</span>' : ''}
+                </div>
+                <div class="admin-item-meta">${escapeHTML(item.url)}</div>
+              </div>
+              <div class="admin-item-actions">
+                <button type="button" class="btn-secondary" data-edit-id="${item.id}">تعديل</button>
+                <button type="button" class="btn-danger" data-delete-id="${item.id}">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-edit-id]').forEach((btn) => {
+          btn.addEventListener('click', () => startEditItem(btn.getAttribute('data-edit-id')));
+        });
+        listEl.querySelectorAll('[data-delete-id]').forEach((btn) => {
+          btn.addEventListener('click', () => promptDeleteItem(btn.getAttribute('data-delete-id')));
+        });
+      }
+
+      function renderSocialAdminInputs() {
+        const grid = document.getElementById('socialInputsGrid');
+        grid.innerHTML = SOCIAL_CHANNELS.map((ch) => `
+          <div class="form-group">
+            <label for="social_${ch.key}">${ch.icon} ${ch.label}</label>
+            <input type="text" id="social_${ch.key}" class="form-control" dir="ltr" value="${escapeHTML(state.social[ch.key] || '')}" placeholder="${ch.placeholder}" />
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderStats();
+        renderCategories();
+        renderTypeTabs();
+        renderFilterDropdowns();
+        renderCatalog();
+        renderContactAndMyoos();
+        renderAdminResourcesList();
+      }
+
+      /* ================= ADMIN ACTIONS ================= */
+      function isAdminRoute() {
+        const hash = (window.location.hash || '').toLowerCase();
+        const pathname = (window.location.pathname || '').toLowerCase().replace(/\/+$/, '');
+        const params = new URLSearchParams(window.location.search || '');
+        return hash === '#/mouniboppo' || hash === '#mouniboppo' || pathname.endsWith('/mouniboppo') || params.has('mouniboppo');
+      }
+
+      function updateAdminAuthView() {
+        const authPane = document.getElementById('adminAuthPane');
+        const dashPane = document.getElementById('adminDashboardPane');
+        const logoutBtn = document.getElementById('adminLogoutBtn');
+        const authed = isAdminAuthenticated();
+        authPane.classList.toggle('hidden', authed);
+        dashPane.classList.toggle('hidden', !authed);
+        logoutBtn.classList.toggle('hidden', !(isSupabaseConfigured() && authed));
+      }
+
+      function openAdminModal() {
+        updateAdminAuthView();
+        renderAdminResourcesList();
+        renderSocialAdminInputs();
+        document.getElementById('adminModal').classList.add('open');
+      }
+
+      function closeAdminModal() {
+        document.getElementById('adminModal').classList.remove('open');
+        resetResourceForm();
+        if (isAdminRoute()) {
+          if (window.location.hash) {
+            window.location.hash = '#top';
+          }
+          if (window.location.search && window.history && window.history.replaceState) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('mouniboppo');
+            window.history.replaceState({}, '', url.pathname + url.hash);
+          }
+        }
+      }
+
+      function syncAdminRoute() {
+        if (isAdminRoute()) {
+          openAdminModal();
+        } else {
+          document.getElementById('adminModal').classList.remove('open');
+        }
+      }
+
+      function resetResourceForm() {
+        document.getElementById('resourceForm').reset();
+        document.getElementById('editItemId').value = '';
+        document.getElementById('saveResourceBtn').textContent = 'إضافة الرابط للمكتبة';
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+      }
+
+      function startEditItem(id) {
+        const item = state.items.find((i) => i.id === id);
+        if (!item) return;
+        document.getElementById('editItemId').value = item.id;
+        document.getElementById('resName').value = item.name;
+        document.getElementById('resUrl').value = item.url;
+        document.getElementById('resType').value = item.type;
+        document.getElementById('resField').value = item.field;
+        document.getElementById('resFormat').value = item.format || 'موقع ويب';
+        document.getElementById('resDesc').value = item.description;
+        document.getElementById('resFeatured').checked = Boolean(item.featured);
+        document.getElementById('saveResourceBtn').textContent = 'حفظ التعديلات';
+        document.getElementById('cancelEditBtn').classList.remove('hidden');
+        document.getElementById('resName').focus();
+      }
+
+      function promptDeleteItem(id) {
+        const item = state.items.find((i) => i.id === id);
+        if (!item) return;
+        state.pendingDeleteId = id;
+        document.getElementById('confirmDeleteMessage').textContent = `هل أنت متأكد من حذف الرابط «${item.name}» نهائياً من المكتبة؟`;
+        document.getElementById('confirmDeleteModal').classList.add('open');
+      }
+
+      function closeConfirmDelete() {
+        state.pendingDeleteId = null;
+        document.getElementById('confirmDeleteModal').classList.remove('open');
+      }
+
+      /* ================= DEDICATED ADMIN ROUTE (#/mouniboppo or ?mouniboppo) ================= */
+
+      /* ================= INTERACTIVE 8-POINTED STAR CANVAS ================= */
+      function initInteractiveStarCanvas() {
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resize() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const pointer = {
+          x: width * 0.5,
+          y: height * 0.42,
+          targetX: width * 0.5,
+          targetY: height * 0.42,
+          tiltX: 0,
+          tiltY: 0
+        };
+
+        let baseRotation = 0;
+        const ripples = [];
+        const particles = [];
+
+        function updatePointer(clientX, clientY) {
+          pointer.targetX = clientX;
+          pointer.targetY = clientY;
+        }
+
+        function spawnBurst(x, y) {
+          ripples.push({ x, y, radius: 14, maxRadius: 150, alpha: 0.45 });
+          for (let i = 0; i < 14; i++) {
+            const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+            const speed = 1.6 + Math.random() * 2.8;
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              size: 2.2 + Math.random() * 2.8,
+              alpha: 0.85,
+              gold: i % 2 === 0
+            });
+          }
+        }
+
+        window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) {
+            updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        window.addEventListener('click', (e) => spawnBurst(e.clientX, e.clientY), { passive: true });
+        window.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) {
+            updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            spawnBurst(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        function drawEightPointedStar(cx, cy, size, rot, scaleX, scaleY, strokeTerracotta, strokeGold) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(scaleX, scaleY);
+          ctx.rotate(rot);
+
+          // Outer square 1
+          ctx.strokeStyle = strokeTerracotta;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-size, -size, size * 2, size * 2);
+
+          // Outer square 2 rotated 45 deg
+          ctx.save();
+          ctx.rotate(Math.PI / 4);
+          ctx.strokeStyle = strokeGold;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-size, -size, size * 2, size * 2);
+          ctx.restore();
+
+          // Inner geometric octagon/star
+          const inner = size * 0.62;
+          ctx.strokeStyle = strokeGold;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-inner, -inner, inner * 2, inner * 2);
+
+          ctx.save();
+          ctx.rotate(Math.PI / 4);
+          ctx.strokeStyle = strokeTerracotta;
+          ctx.strokeRect(-inner, -inner, inner * 2, inner * 2);
+          ctx.restore();
+
+          // Center circle
+          ctx.beginPath();
+          ctx.arc(0, 0, size * 0.28, 0, Math.PI * 2);
+          ctx.strokeStyle = strokeGold;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const terracottaColor = isDark ? 'rgba(212, 107, 73, 0.16)' : 'rgba(180, 77, 46, 0.13)';
+          const goldColor = isDark ? 'rgba(214, 172, 87, 0.18)' : 'rgba(194, 150, 62, 0.17)';
+
+          // Smooth follow & tilt
+          pointer.x += (pointer.targetX - pointer.x) * 0.055;
+          pointer.y += (pointer.targetY - pointer.y) * 0.055;
+
+          const normX = (pointer.x / Math.max(width, 1) - 0.5) * 2;
+          const normY = (pointer.y / Math.max(height, 1) - 0.5) * 2;
+          pointer.tiltX += (normX - pointer.tiltX) * 0.08;
+          pointer.tiltY += (normY - pointer.tiltY) * 0.08;
+
+          baseRotation += 0.0022 + Math.abs(pointer.tiltX) * 0.0025;
+
+          const starX = width * 0.5 + pointer.tiltX * 95;
+          const starY = height * 0.45 + pointer.tiltY * 70;
+          const starSize = Math.min(width, height) * 0.24;
+          const scaleX = 1 - Math.abs(pointer.tiltX) * 0.14;
+          const scaleY = 1 - Math.abs(pointer.tiltY) * 0.14;
+
+          drawEightPointedStar(starX, starY, starSize, baseRotation, scaleX, scaleY, terracottaColor, goldColor);
+
+          // Ripples on click/tap
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const r = ripples[i];
+            r.radius += 3.2;
+            r.alpha *= 0.94;
+            if (r.alpha < 0.015 || r.radius > r.maxRadius) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = isDark
+              ? `rgba(214, 172, 87, ${r.alpha.toFixed(3)})`
+              : `rgba(180, 77, 46, ${r.alpha.toFixed(3)})`;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+
+          // Particles on click/tap
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.96;
+            p.vy *= 0.96;
+            p.alpha *= 0.93;
+            if (p.alpha < 0.02) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(baseRotation * 4);
+            ctx.fillStyle = p.gold
+              ? `rgba(214, 172, 87, ${p.alpha.toFixed(3)})`
+              : `rgba(196, 88, 54, ${p.alpha.toFixed(3)})`;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* ================= EVENT WIRING ================= */
+      function syncSearchInputs(value, sourceId) {
+        state.filters.search = value;
+        ['headerSearchInput', 'heroSearchInput', 'catalogSearchInput', 'mobileSearchInput'].forEach((id) => {
+          if (id !== sourceId) {
+            const el = document.getElementById(id);
+            if (el) el.value = value;
+          }
+        });
+        renderCatalog();
+      }
+
+      function bindEvents() {
+        // Theme toggle
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
+
+        // Mobile menu toggle
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+          mobileDrawer.classList.toggle('open');
+        });
+        document.querySelectorAll('.mobile-nav-item').forEach((link) => {
+          link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+        });
+
+        // Listen for dedicated admin URL route changes
+        window.addEventListener('hashchange', syncAdminRoute);
+
+        // Search inputs
+        ['headerSearchInput', 'heroSearchInput', 'catalogSearchInput', 'mobileSearchInput'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', (e) => syncSearchInputs(e.target.value, id));
+          }
+        });
+
+        document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('heroSearchInput').value;
+          syncSearchInputs(val, 'heroSearchInput');
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Dropdown filters & sort
+        document.getElementById('fieldFilter').addEventListener('change', (e) => {
+          state.filters.field = e.target.value;
+          renderCatalog();
+        });
+        document.getElementById('formatFilter').addEventListener('change', (e) => {
+          state.filters.format = e.target.value;
+          renderCatalog();
+        });
+        document.getElementById('sortFilter').addEventListener('change', (e) => {
+          state.filters.sort = e.target.value;
+          renderCatalog();
+        });
+
+        // View switcher (Cards vs Table)
+        document.getElementById('viewCardsBtn').addEventListener('click', () => {
+          state.filters.view = 'cards';
+          document.getElementById('viewCardsBtn').classList.add('active');
+          document.getElementById('viewTableBtn').classList.remove('active');
+          renderCatalog();
+        });
+        document.getElementById('viewTableBtn').addEventListener('click', () => {
+          state.filters.view = 'table';
+          document.getElementById('viewTableBtn').classList.add('active');
+          document.getElementById('viewCardsBtn').classList.remove('active');
+          renderCatalog();
+        });
+
+        // Reset filters
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.filters.search = '';
+          state.filters.type = 'all';
+          state.filters.field = 'all';
+          state.filters.format = 'all';
+          syncSearchInputs('', '');
+          renderAll();
+        });
+
+        // Myoos floating button & popup
+        const myoosPopup = document.getElementById('myoosPopup');
+        document.getElementById('myoosFab').addEventListener('click', () => {
+          myoosPopup.classList.toggle('open');
+        });
+        document.getElementById('closeMyoosBtn').addEventListener('click', () => {
+          myoosPopup.classList.remove('open');
+        });
+
+        // Admin login & logout
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('adminEmail').value.trim();
+          const password = document.getElementById('adminPassword').value;
+          const errBox = document.getElementById('adminLoginError');
+          const submitBtn = document.getElementById('adminLoginSubmitBtn');
+          errBox.classList.add('hidden');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'جارٍ التحقق...';
+          try {
+            await supabaseSignIn(email, password);
+            document.getElementById('adminPassword').value = '';
+            updateAdminAuthView();
+            showToast('مرحباً بك في لوحة التحكّم');
+          } catch (err) {
+            errBox.textContent = err.message || 'فشل تسجيل الدخول، تحقّق من البريد وكلمة المرور';
+            errBox.classList.remove('hidden');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'دخول إلى لوحة التحكّم';
+          }
+        });
+
+        document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+          await supabaseSignOut();
+          updateAdminAuthView();
+          showToast('تم تسجيل الخروج بنجاح');
+        });
+
+        // Admin modal close & tabs
+        document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+        document.getElementById('adminModal').addEventListener('click', (e) => {
+          if (e.target.id === 'adminModal') closeAdminModal();
+        });
+
+        const tabLinksBtn = document.getElementById('tabLinksBtn');
+        const tabSocialBtn = document.getElementById('tabSocialBtn');
+        const adminLinksPane = document.getElementById('adminLinksPane');
+        const adminSocialPane = document.getElementById('adminSocialPane');
+
+        tabLinksBtn.addEventListener('click', () => {
+          tabLinksBtn.classList.add('active');
+          tabSocialBtn.classList.remove('active');
+          adminLinksPane.classList.remove('hidden');
+          adminSocialPane.classList.add('hidden');
+        });
+        tabSocialBtn.addEventListener('click', () => {
+          tabSocialBtn.classList.add('active');
+          tabLinksBtn.classList.remove('active');
+          adminSocialPane.classList.remove('hidden');
+          adminLinksPane.classList.add('hidden');
+          renderSocialAdminInputs();
+        });
+
+        // Resource add / edit form
+        document.getElementById('resourceForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('editItemId').value;
+          const payload = {
+            name: document.getElementById('resName').value.trim(),
+            url: document.getElementById('resUrl').value.trim(),
+            type: document.getElementById('resType').value,
+            field: document.getElementById('resField').value.trim() || 'عام',
+            format: document.getElementById('resFormat').value,
+            description: document.getElementById('resDesc').value.trim(),
+            featured: document.getElementById('resFeatured').checked
+          };
+
+          if (!payload.name || !payload.url || !payload.description) {
+            showToast('يرجى تعبئة الحقول المطلوبة');
+            return;
+          }
+
+          try {
+            if (editId) {
+              const idx = state.items.findIndex((i) => i.id === editId);
+              if (idx !== -1) {
+                const updated = Object.assign({}, state.items[idx], payload);
+                await cloudUpdateResource(updated);
+                state.items[idx] = updated;
+                showToast(isSupabaseConfigured() ? 'تم تحديث الرابط في قاعدة البيانات بنجاح' : 'تم تحديث الرابط بنجاح');
+              }
+            } else {
+              const newItem = Object.assign({
+                id: 'res_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                createdAt: Date.now()
+              }, payload);
+              await cloudInsertResource(newItem);
+              state.items.unshift(newItem);
+              showToast(isSupabaseConfigured() ? 'تم حفظ الرابط في قاعدة البيانات وظهوره فوراً للزوار' : 'تمت إضافة الرابط وظهوره فوراً في المكتبة');
+            }
+            saveItemsToStorage();
+            resetResourceForm();
+            renderAll();
+          } catch (err) {
+            showToast('حدث خطأ أثناء الحفظ في قاعدة البيانات، تحقّق من إعدادات Supabase');
+          }
+        });
+
+        document.getElementById('cancelEditBtn').addEventListener('click', resetResourceForm);
+
+        // Confirm delete modal
+        document.getElementById('closeConfirmBtn').addEventListener('click', closeConfirmDelete);
+        document.getElementById('cancelDeleteBtn').addEventListener('click', closeConfirmDelete);
+        document.getElementById('confirmDeleteModal').addEventListener('click', (e) => {
+          if (e.target.id === 'confirmDeleteModal') closeConfirmDelete();
+        });
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+          if (!state.pendingDeleteId) return;
+          const idToDelete = state.pendingDeleteId;
+          try {
+            await cloudDeleteResource(idToDelete);
+            state.items = state.items.filter((i) => i.id !== idToDelete);
+            saveItemsToStorage();
+            closeConfirmDelete();
+            renderAll();
+            showToast(isSupabaseConfigured() ? 'تم حذف الرابط من قاعدة البيانات' : 'تم حذف الرابط من المكتبة');
+          } catch (err) {
+            showToast('تعذّر حذف الرابط من قاعدة البيانات');
+          }
+        });
+
+        // Social links form
+        document.getElementById('socialForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          SOCIAL_CHANNELS.forEach((ch) => {
+            const input = document.getElementById('social_' + ch.key);
+            if (input) state.social[ch.key] = input.value.trim();
+          });
+          try {
+            await cloudSaveSocial(state.social);
+            saveSocialToStorage();
+            renderContactAndMyoos();
+            showToast(isSupabaseConfigured() ? 'تم حفظ روابط التواصل في قاعدة البيانات فوراً' : 'تم حفظ روابط التواصل وظهورها فوراً للزوار');
+          } catch (err) {
+            showToast('تعذّر حفظ روابط التواصل في قاعدة البيانات');
+          }
+        });
+
+        // JSON Export / Import
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const dataStr = JSON.stringify({ items: state.items, social: state.social }, null, 2);
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'arabic-library-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('تم تصدير نسخة احتياطية بصيغة JSON');
+        });
+
+        const importFileInput = document.getElementById('importJsonFile');
+        document.getElementById('importJsonBtn').addEventListener('click', () => {
+          importFileInput.click();
+        });
+        importFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (Array.isArray(parsed.items)) state.items = parsed.items;
+              if (parsed.social && typeof parsed.social === 'object') {
+                state.social = Object.assign({}, state.social, parsed.social);
+              }
+              saveItemsToStorage();
+              saveSocialToStorage();
+              renderAll();
+              renderSocialAdminInputs();
+              showToast('تم استيراد البيانات بنجاح');
+            } catch (err) {
+              showToast('ملف JSON غير صالح');
+            }
+            importFileInput.value = '';
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /* ================= INIT ================= */
+      window.addEventListener('DOMContentLoaded', async () => {
+        renderLogosAndMascot();
+        loadFromStorage();
+        loadAuthSession();
+        bindEvents();
+        renderAll();
+        syncAdminRoute();
+        initInteractiveStarCanvas();
+        const synced = await fetchCloudData();
+        if (synced) {
+          renderAll();
+          renderSocialAdminInputs();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
